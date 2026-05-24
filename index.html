@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="dashboard-shell">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <p class="section-label">Frontend Assignment</p>
+                <h1>Student Management Dashboard</h1>
+                <p class="hero-text">
+                    Add students, organize records, and track class activity with a responsive
+                    dashboard built using HTML, CSS, and JavaScript.
+                </p>
+                <div class="hero-tags">
+                    <span>Constructor Function</span>
+                    <span>DOM Rendering</span>
+                    <span>Live Timer</span>
+                </div>
+            </div>
+
+            <div class="live-panel">
+                <article class="live-card accent-card">
+                    <p class="card-label">Digital Clock</p>
+                    <h2 id="digitalClock">00:00:00</h2>
+                    <span id="clockDate" class="card-note">Loading date...</span>
+                </article>
+
+                <article class="live-card">
+                    <p class="card-label">Study Timer</p>
+                    <h2 id="studyTimer">00:00:00</h2>
+                    <div class="timer-actions">
+                        <button type="button" id="startTimerBtn" class="primary-btn small-btn">Start</button>
+                        <button type="button" id="pauseTimerBtn" class="ghost-btn small-btn">Pause</button>
+                        <button type="button" id="resetTimerBtn" class="ghost-btn small-btn">Reset</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="overview-grid">
+            <article class="stat-card">
+                <p class="card-label">Total Students</p>
+                <h3 id="totalStudents">0</h3>
+                <span class="stat-note">Records added to dashboard</span>
+            </article>
+            <article class="stat-card">
+                <p class="card-label">Average Age</p>
+                <h3 id="averageAge">0</h3>
+                <span class="stat-note">Calculated automatically</span>
+            </article>
+            <article class="stat-card">
+                <p class="card-label">Most Popular Course</p>
+                <h3 id="popularCourse">None</h3>
+                <span class="stat-note">Updates with each entry</span>
+            </article>
+            <article class="stat-card">
+                <p class="card-label">Available Courses</p>
+                <h3 id="courseCount">4</h3>
+                <span class="stat-note">Web, App, Graphic, AI</span>
+            </article>
+        </section>
+
+        <section class="workspace-grid">
+            <article class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-label">Manage Students</p>
+                        <h2>Add New Student</h2>
+                    </div>
+                    <span class="pill-badge">Responsive Form</span>
+                </div>
+
+                <form id="studentForm" class="student-form" novalidate>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="studentName">Student Name</label>
+                            <input type="text" id="studentName" name="studentName" placeholder="Enter full name">
+                            <small id="studentNameError" class="error-text"></small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="studentAge">Age</label>
+                            <input type="number" id="studentAge" name="studentAge" placeholder="Enter age" min="10" max="60">
+                            <small id="studentAgeError" class="error-text"></small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="studentCourse">Course</label>
+                            <select id="studentCourse" name="studentCourse">
+                                <option value="">Select course</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="App Development">App Development</option>
+                                <option value="Graphic Design">Graphic Design</option>
+                                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            </select>
+                            <small id="studentCourseError" class="error-text"></small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="studentEmail">Email</label>
+                            <input type="email" id="studentEmail" name="studentEmail" placeholder="Enter email address">
+                            <small id="studentEmailError" class="error-text"></small>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label for="studentNotes">Notes</label>
+                            <textarea id="studentNotes" name="studentNotes" rows="4" placeholder="Add short notes about goals, progress, or focus area"></textarea>
+                            <small id="studentNotesError" class="error-text"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn">Add Student</button>
+                        <button type="reset" class="ghost-btn">Clear Form</button>
+                    </div>
+
+                    <p id="formMessage" class="form-message" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="panel records-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-label">Live Records</p>
+                        <h2>Student Directory</h2>
+                    </div>
+                    <span id="recordBadge" class="pill-badge">0 Students</span>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="searchInput" placeholder="Search by name or course">
+                    <select id="filterCourse">
+                        <option value="All">All Courses</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="App Development">App Development</option>
+                        <option value="Graphic Design">Graphic Design</option>
+                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                    </select>
+                </div>
+
+                <div id="studentContainer" class="student-container">
+                    <article class="empty-state">
+                        <h3>No students added yet</h3>
+                        <p>Your student cards will appear here after form submission.</p>
+                    </article>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
